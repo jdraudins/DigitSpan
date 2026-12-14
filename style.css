@@ -310,6 +310,12 @@ footer {
     .exercise-panel {
         padding: 25px 14px;
     }
+
+    /* Slightly larger digit display on mobile devices */
+    #digit-display {
+        font-size: clamp(56px, 14vw, 78px);
+        min-height: 120px;
+    }
 }
 
 
