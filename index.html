@@ -1,0 +1,165 @@
+<!-- Step 1. index.html
+This defines the application layout and connects the other files. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5478d4">
+    <meta name="description" content="A simple digit span memory training app.">
+    <link rel="manifest" href="manifest.json">
+    <title>DigitSpan | Memory Training</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header>
+            <h1>DigitSpan<span>.</span></h1>
+            <p>WORKING MEMORY TRAINING</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-page="training">Training</button>
+            <button class="nav-btn" data-page="progress">Progress</button>
+            <button class="nav-btn" data-page="settings">Settings</button>
+        </nav>
+
+        <main>
+
+            <!-- TRAINING PAGE -->
+            <section id="training" class="page active">
+                <h2>Memory training</h2>
+
+                <div class="exercise-options">
+                    <button class="exercise-btn selected" data-mode="forward">
+                        Forward
+                        <small>Recall in original order</small>
+                    </button>
+
+                    <button class="exercise-btn" data-mode="backward">
+                        Backward
+                        <small>Recall in reverse order</small>
+                    </button>
+
+                    <button class="exercise-btn" data-mode="ascending">
+                        Ascending
+                        <small>Recall smallest to largest</small>
+                    </button>
+
+                    <button class="exercise-btn" data-mode="delayed">
+                        Delayed recall
+                        <small>Recall after a delay</small>
+                    </button>
+                </div>
+
+                <div class="exercise-panel">
+
+                    <button id="lost-focus-btn" class="hidden">
+                        Lost Focus
+                    </button>
+
+                    <p id="instruction">Press start when ready.</p>
+
+                    <div id="digit-display">Ready?</div>
+
+                    <p id="status"></p>
+                    
+
+                    <input
+                        type="text"
+                        id="answer"
+                        placeholder="Enter your sequence"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        class="hidden"
+                    >
+
+                    <button id="submit-answer" class="hidden">
+                        Submit answer
+                    </button>
+
+                    <button id="start-btn">
+                        Start exercise
+                    </button>
+
+                    <button id="next-exercise-btn" class="hidden">
+                        Next exercise
+                    </button>
+
+                    <p id="feedback"></p>
+                </div>
+            </section>
+
+            <!-- PROGRESS PAGE -->
+            <section id="progress" class="page">
+                <h2>Your progress</h2>
+
+                <div class="statistics">
+                    <div class="stat-card">
+                        <h3>Best span</h3>
+                        <p id="best-span">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Accuracy</h3>
+                        <p id="accuracy">0%</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Exercises</h3>
+                        <p id="total-exercises">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Lost Focus</h3>
+                        <p id="lost-focus-count">0</p>
+                    </div>
+                </div>
+
+                <h3>Recent results</h3>
+                <div id="history"></div>
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section id="settings" class="page">
+                <h2>Training settings</h2>
+
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option value="adaptive">Adaptive</option>
+                    <option value="fixed">Fixed</option>
+                </select>
+
+                <label for="digit-speed">Digit display speed (ms)</label>
+                <input type="number" id="digit-speed" value="800">
+
+                <label for="recall-delay">Recall delay (seconds)</label>
+                <input type="number" id="recall-delay" value="5">
+
+                <label for="starting-length">Starting sequence length</label>
+                <input type="number" id="starting-length" value="3">
+
+                <button id="save-settings">Save settings</button>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>DigitSpan · Memory Training</p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => console.error("Service worker registration failed:", error));
+            });
+        }
+    </script>
+</body>
+</html>

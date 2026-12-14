@@ -1,0 +1,315 @@
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fa;
+    color: #252525;
+    line-height: 1.5;
+}
+
+.app-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* HEADER */
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+header h1 span {
+    color: #5478d4;
+}
+
+header p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    transition: 0.2s;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #777;
+}
+
+.nav-btn.active {
+    background: #e8edfa;
+    color: #365bb0;
+    font-weight: bold;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* EXERCISE OPTIONS */
+
+.exercise-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.exercise-btn {
+    background: white;
+    border: 1px solid #ddd;
+    text-align: left;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.exercise-btn small {
+    display: block;
+    font-weight: normal;
+    color: #888;
+    margin-top: 5px;
+}
+
+.exercise-btn.selected {
+    border: 2px solid #5478d4;
+    background: #f0f3fc;
+}
+
+/* EXERCISE PANEL */
+
+.exercise-panel {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+}
+
+#lost-focus-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    background: #fce8e8;
+    color: #b33a3a;
+    border: 1px solid #e8baba;
+
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+
+    width: auto;
+    margin: 0;
+}
+
+#lost-focus-btn:hover {
+    background: #f5d5d5;
+    color: #922d2d;
+}
+
+#instruction,
+#status {
+    color: #888;
+    font-size: 14px;
+}
+
+#digit-display {
+    font-size: clamp(40px, 10vw, 65px);
+    font-weight: bold;
+    letter-spacing: 10px;
+    min-height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#digit-display {
+    transition: opacity 0.25s ease-in-out;
+}
+
+.sequence-digit {
+    font-size: inherit;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sequence-digit {
+    font-size: inherit;
+    font-weight: bold;
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 10px 0 15px;
+    font-size: 16px;
+    background: white;
+}
+
+.exercise-panel button,
+#save-settings {
+    background: #5478d4;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#feedback {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ANSWER COMPARISON */
+.answer-comparison {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f7f8fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.answer-comparison p {
+    font-size: 13px;
+    color: #888;
+    margin: 10px 0 5px;
+}
+
+.answer-comparison strong {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 4px;
+}
+
+.user-answer {
+    color: #d9534f;
+}
+
+.correct-answer {
+    color: #28a06a;
+}
+
+/* PROGRESS */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: #888;
+}
+
+.stat-card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* HISTORY */
+
+#history {
+    margin-top: 15px;
+}
+
+.history-item {
+    padding: 12px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* SETTINGS */
+
+#settings label {
+    display: block;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .app-container {
+        padding: 20px 14px;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .exercise-options {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .exercise-panel {
+        padding: 25px 14px;
+    }
+}
+
+
